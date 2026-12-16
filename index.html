@@ -44,8 +44,8 @@ header{display:flex;align-items:center;gap:10px;height:52px}
 .ib svg{width:22px;height:22px}
 .kakao{background:#fff8dc;border:1px solid #efe2a8;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:6px}
 .kakao a{color:#7a5b00;font-weight:700}
-.tabs{display:flex;justify-content:center;gap:clamp(12px,4.6vw,26px);border-bottom:1px solid var(--line)}
-.tabs button{position:relative;height:44px;border:0;background:none;color:var(--mute);font-size:15px;font-weight:600;padding:0 2px;transition:color .2s}
+.tabs{display:flex;justify-content:space-between;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{position:relative;height:44px;border:0;background:none;color:var(--mute);font-size:clamp(13.5px,3.9vw,15px);font-weight:600;padding:0 2px;white-space:nowrap;letter-spacing:-.02em;transition:color .2s}
 .tabs button[aria-pressed=true]{color:var(--ink)}
 .tabs button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);border-radius:1px}
 .read{text-align:center;margin-top:14px}
@@ -230,7 +230,7 @@ a.go{text-decoration:none}
   </header>
 
   <div class="tabs" id="tabs" role="group" aria-label="악기">
-    <button data-i="acoustic">일반 기타</button><button data-i="electric">일렉 기타</button><button data-i="uke">우쿨렐레</button><button data-i="violin">바이올린</button>
+    <button data-i="acoustic">일반 기타</button><button data-i="electric">일렉 기타</button><button data-i="uke">우쿨렐레</button><button data-i="violin">바이올린</button><button data-i="chrom">크로매틱</button>
   </div>
 
   <section class="metro" id="metro" hidden aria-label="메트로놈">
@@ -271,7 +271,7 @@ a.go{text-decoration:none}
   <div class="stage" id="stage"><canvas id="base"></canvas><canvas id="strs"></canvas></div>
   <div class="gsel" id="gsel" hidden><span>4번줄</span>
     <div class="mini" role="group" aria-label="우쿨렐레 4번줄"><button data-g="0">하이 G</button><button data-g="1">로우 G</button></div></div>
-  <div class="chromnote" id="chromNote" hidden>크로매틱 모드 · 들리는 소리에서 가장 가까운 음을 보여 줘요</div>
+  <div class="chromnote" id="chromNote" hidden>악기와 상관없이, 들리는 소리에서 가장 가까운 음을 보여 줘요</div>
 
   <div class="bar">
     <button class="btn" id="tuneChip"><span id="tuneName">표준 튜닝</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></button>
@@ -407,20 +407,21 @@ const INST = {
     T('dropd','드롭 D','D A D G B E',[38,45,50,55,59,64]),
     T('dadgad','DADGAD','D A D G A D',[38,45,50,55,57,62]),
     T('openg','오픈 G','D G D G B D',[38,43,50,55,59,62]),
-    T('opend','오픈 D','D A D F♯ A D',[38,45,50,54,57,62]), CHROM, CUSTOM]},
+    T('opend','오픈 D','D A D F♯ A D',[38,45,50,54,57,62]), CUSTOM]},
   electric: {name:'일렉 기타', head:'e6', tunings:[
     T('std','표준 튜닝','E A D G B E',[40,45,50,55,59,64]),
     T('half','반음 내림','E♭ A♭ D♭ G♭ B♭ E♭',[39,44,49,54,58,63],1),
     T('whole','온음 내림','D G C F A D',[38,43,48,53,57,62]),
     T('dropd','드롭 D','D A D G B E',[38,45,50,55,59,64]),
     T('dropcs','드롭 C♯','C♯ G♯ C♯ F♯ A♯ D♯',[37,44,49,54,58,63]),
-    T('dropc','드롭 C','C G C F A D',[36,43,48,53,57,62]), CHROM]},
+    T('dropc','드롭 C','C G C F A D',[36,43,48,53,57,62])]},
   uke: {name:'우쿨렐레', head:'u2', tunings:[
     T('std','표준 튜닝','G C E A · 하이/로우 G',[67,60,64,69]),
     T('dtune','D 튜닝','A D F♯ B',[69,62,66,71]),
-    T('bari','바리톤','D G B E',[50,55,59,64]), CHROM]},
+    T('bari','바리톤','D G B E',[50,55,59,64])]},
   violin: {name:'바이올린', head:'v4', tunings:[
-    T('std','표준 튜닝','G D A E',[55,62,69,76]), CHROM]}
+    T('std','표준 튜닝','G D A E',[55,62,69,76])]},
+  chrom: {name:'크로매틱', head:'a3', tunings:[CHROM]}   // 악기와 상관없이 모든 음 (위쪽 탭)
 };
 const FP = (x, y) => [160 + (x - 370) * .5, 6 + (y - 80) * .5];
 const FPATH = s => s.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => FP(+x, +y).map(v => v.toFixed(1)).join(' '));
@@ -921,7 +922,7 @@ function syncPegs(){
 }
 function syncMode(){
   const chrom = !S.tuning.m;
-  $('stage').hidden = chrom; $('chromNote').hidden = !chrom; $('autoBtn').hidden = chrom;
+  $('stage').hidden = chrom; $('chromNote').hidden = !chrom; $('autoBtn').hidden = chrom; $('tuneChip').hidden = chrom;
   const gHide = !isUkeStd(); if($('gsel').hidden !== gHide){ $('gsel').hidden = gHide; if(GEO){ sizeStage(); renderBase(); placeKeys(); } }
   document.querySelectorAll('#gsel button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.g === '1') === S.lowG));
   $('autoBtn').setAttribute('aria-pressed', S.manual === null);
