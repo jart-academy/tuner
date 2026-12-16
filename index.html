@@ -1499,7 +1499,7 @@ function setMode(m){
     lastBack = Date.now(); toast('뒤로가기 버튼을 한 번 더 누르면 앱이 종료됩니다'); arm();
   });
 }
-if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 
 S.tuning = pickTuning();
 $('aVal').textContent = S.a4 + ' Hz';
