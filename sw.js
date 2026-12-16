@@ -1,6 +1,6 @@
 // 제이아트 기타 튜너 — 오프라인용 서비스 워커
 // 앱을 고친 뒤 배포할 때는 아래 버전 숫자를 하나 올려 주세요.
-const CACHE = 'jtuner-v26';
+const CACHE = 'jtuner-v28';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

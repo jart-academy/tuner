@@ -144,7 +144,9 @@ body.mpro #mMinus,body.mpro #mPlus,body.mpro .sig,body.mpro #mAcc{display:none}
 .lv .l0 b{height:16px;background:none;border:1.5px dashed var(--tick2)}
 .lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
 .lg.l3{background:var(--hot)}.lg.l2{background:var(--ink)}.lg.l1{background:var(--tick2)}.lg.l0{border:1.5px dashed var(--tick2)}
-#msSub{grid-template-columns:repeat(5,minmax(0,1fr))}#msSub button{font-size:15px;padding:0 4px}#msSub #msSubX{font-size:13px}
+#msSub{grid-template-columns:repeat(5,minmax(0,1fr))}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:20;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;padding:10px 18px;border-radius:16px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;width:max-content;max-width:calc(100% - 40px);text-align:center;word-break:keep-all;line-height:1.4}
+#toast.on{opacity:1;transform:translate(-50%,0)}#msSub button{font-size:15px;padding:0 4px}#msSub #msSubX{font-size:13px}
 .mbar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:26px}
 .play{width:72px;height:72px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .play svg{width:30px;height:30px}
@@ -181,7 +183,7 @@ body.mpro #mMinus,body.mpro #mPlus,body.mpro .sig,body.mpro #mAcc{display:none}
 .cr select{flex:1;min-width:0;height:38px;border:0;background:none;color:var(--ink);font:700 17px system-ui,-apple-system,sans-serif;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none}
 .cr .cplay{width:38px;height:38px;flex:none}
 .cr .cplay svg{width:20px;height:20px}
-#ceSave{margin-top:14px}
+
 .step{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
 .step output{font-size:19px;font-weight:600;min-width:90px;text-align:center;font-variant-numeric:tabular-nums}
 .help{color:var(--ink2);font-size:15px}
@@ -234,7 +236,7 @@ a.go{text-decoration:none}
   <section class="metro" id="metro" hidden aria-label="메트로놈">
     <div class="mini" id="mMode" role="group" aria-label="메트로놈 모드"><button data-p="0">기본</button><button data-p="1">고급</button></div>
     <div class="bpm" id="mBpmBox"><span id="mBpm">90</span><sub>BPM</sub><input id="mBpmIn" type="text" inputmode="decimal" enterkeyhint="done" aria-label="BPM 직접 입력" hidden></div>
-    <div class="mhint" id="mHint" hidden>숫자를 누르면 직접 입력해요</div>
+    <div class="mhint" id="mHint" hidden>♩ 4분음표 기준 · 숫자를 누르면 직접 입력해요</div>
     <div class="tempo" id="mTempo">Andante · 걷는 빠르기</div>
     <div class="pend" aria-hidden="true">
       <svg viewBox="0 0 260 120"><path d="M83.1 58.1 A73 73 0 0 1 176.9 58.1" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
@@ -333,7 +335,7 @@ a.go{text-decoration:none}
     <div class="msig"><button class="btn sq" id="msDn" aria-label="박 수 줄이기">−</button><output id="msNum">4</output><button class="btn sq" id="msUp" aria-label="박 수 늘리기">+</button>
       <span class="slash">/</span><div class="mini" id="msDen" role="group" aria-label="음표 단위"><button data-v="4">4</button><button data-v="8">8</button><button data-v="16">16</button></div></div>
     <div class="cpre" id="msGrp"></div>
-    <div class="help"><p id="msGrpHelp">박 수는 1~16. 묶음을 고르면 강세 위치를 자동으로 잡아 줘요.</p></div>
+    <div class="help"><p id="msGrpHelp">박 수는 1~16. 빠르기(BPM)는 4분음표 기준이라, 같은 BPM에서 /8은 /4보다 2배, /16은 4배 빠르게 쳐요. 묶음을 고르면 강세 위치를 자동으로 잡아 줘요.</p></div>
     <h2 class="hrow">박마다 소리 <button id="msSame">모두 같게</button></h2>
     <div class="lv" id="msLv"></div>
     <div class="help"><p>막대를 누를 때마다 바뀌어요: <i class="lg l3"></i>강 <i class="lg l2"></i>중 <i class="lg l1"></i>약 <i class="lg l0"></i>쉼</p></div>
@@ -356,8 +358,7 @@ a.go{text-decoration:none}
     <div class="cpre" id="cePre"><button data-p="std">표준에서 시작</button><button data-p="seven">7현 기타</button><button data-p="twelve">12현 기타</button></div>
     <h2>줄마다 음 (− + 는 반음씩)</h2>
     <div id="ceList"></div>
-    <div class="help"><p>음을 누르면 목록에서 바로 고를 수 있어요. 고를 수 있는 음은 A1(55Hz)부터 E6까지예요.</p></div>
-    <button class="go" id="ceSave">저장하고 튜닝하기</button>
+    <div class="help"><p>바꾸면 바로 저장되고 튜너에 적용돼요. 음을 누르면 목록에서 바로 고를 수 있어요. 고를 수 있는 음은 A1(55Hz)부터 E6까지예요.</p></div>
   </div>
 </div>
 
@@ -910,7 +911,7 @@ function syncPegs(){
   for(let i = 0; i < n; i++){
     const b = $('key' + i); if(!b) continue;
     const nm = nameOf(m[i]), on = S.idx === i && (S.manual !== null || S.state !== 'idle');
-    const dup = m.some((v, j) => j !== i && v !== m[i] && nameOf(v).n === nm.n);
+    const dup = S.tuning === CUSTOM && m.some((v, j) => j !== i && v !== m[i] && nameOf(v).n === nm.n);
     b.firstChild.innerHTML = dup ? `<span class="oc">${nm.n}<sup>${nm.o}</sup></span>` : nm.n;
     b.setAttribute('aria-label', `${n - i}번줄 ${nm.n}${S.manual === i ? ', 선택됨' : ''}`);
     b.classList.toggle('t', on);
@@ -1165,6 +1166,13 @@ function renderCustom(){
     <button class="btn sq" data-d="1" data-i="${i}" aria-label="${n - i}번줄 반음 올리기">+</button>
     <button class="ib cplay" data-p="${i}" aria-label="${n - i}번줄 음 듣기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/></svg></button></div>`).reverse().join('');
   $('ceList').querySelectorAll('select').forEach(x => { x.value = CE[+x.dataset.i]; });
+  ceApply();
+}
+function ceApply(){
+  const same = CUSTOM.m && CUSTOM.m.join() === CE.join();
+  CUSTOM.m = CE.slice(); store.set('custom', JSON.stringify(CUSTOM.m));
+  if(S.tuning !== CUSTOM) useTuning(CUSTOM);
+  else if(!same){ resetRun(); buildHead(); syncMode(); if(S.state !== 'idle') setState('idle'); }
 }
 function openCustom(){
   CE = (CUSTOM.m || CPRE.std).slice();
@@ -1190,11 +1198,7 @@ function playNote(v){
     if(b.dataset.p !== undefined){ playNote(CE[+b.dataset.p]); return; }
     const i = +b.dataset.i; CE[i] = clamp(CE[i] + +b.dataset.d); renderCustom(); playNote(CE[i]);
   });
-  $('ceList').addEventListener('change', e => { const x = e.target.closest('select'); if(!x) return; CE[+x.dataset.i] = +x.value; playNote(CE[+x.dataset.i]); });
-  $('ceSave').onclick = () => {
-    CUSTOM.m = CE.slice(); store.set('custom', JSON.stringify(CUSTOM.m));
-    $('cSheet').hidden = true; useTuning(CUSTOM);
-  };
+  $('ceList').addEventListener('change', e => { const x = e.target.closest('select'); if(!x) return; CE[+x.dataset.i] = +x.value; ceApply(); playNote(CE[+x.dataset.i]); });
   $('ceClose').onclick = () => { $('cSheet').hidden = true; };
   $('cSheet').addEventListener('click', e => { if(e.target.id === 'cSheet') $('cSheet').hidden = true; });
 }
@@ -1334,6 +1338,7 @@ if(!MET.pro) MET.bpm = Math.min(240, Math.max(30, MET.bpm));
 const r1 = v => Math.round(v * 10) / 10;
 const fmtBpm = v => Number.isInteger(r1(v)) ? String(r1(v)) : String(r1(v).toFixed(1));
 const metBeats = () => MET.pro ? MET.adv.num : MET.beats;
+const metUnit = () => MET.pro ? 4 / MET.adv.den : 1;   // BPM은 4분음표(♩) 기준
 // 박마다 소리 세기: 3=강, 2=중, 1=약, 0=쉼
 const metLv = i => MET.pro ? MET.adv.lv[i] : !MET.acc ? 1 : i === 0 ? 3 : (MET.beats === 6 && i === 3) ? 2 : 1;
 const saveAdv = () => store.set('madv', JSON.stringify(MET.adv));
@@ -1373,7 +1378,7 @@ function metUI(i, dur){
 function metSched(){
   const c = MET.ctx;
   while(MET.next < c.currentTime + .12){
-    const spb = 60 / MET.bpm, n = metBeats(), i = MET.beat % n, l = metLv(i), sub = MET.pro ? MET.adv.sub : 1;
+    const spb = 60 / MET.bpm * metUnit(), n = metBeats(), i = MET.beat % n, l = metLv(i), sub = MET.pro ? MET.adv.sub : 1;
     if(l > 0) metClick(MET.next, l);
     for(let k = 1; k < sub; k++) metClick(MET.next + spb * k / sub, 0);
     setTimeout(() => { if(MET.on) metUI(i, spb); }, Math.max(0, (MET.next - c.currentTime) * 1000));
@@ -1422,7 +1427,7 @@ function setMode(m){
   $('mBpmIn').addEventListener('keydown', e => { if(e.key === 'Enter') { e.preventDefault(); $('mBpmIn').blur(); } else if(e.key === 'Escape'){ $('mBpmIn').hidden = true; } });
   $('mSig').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; MET.beats = +b.dataset.b; store.set('beats', MET.beats); MET.beat = 0; metView(); });
   $('mAcc').onclick = () => { MET.acc = !MET.acc; store.set('acc', MET.acc ? '1' : '0'); metView(); };
-  $('mTap').onclick = () => { const n = performance.now(); MET.taps = MET.taps.filter(x => n - x < 2500).concat(n); if(MET.taps.length >= 2) setBpm(60000 / ((MET.taps.at(-1) - MET.taps[0]) / (MET.taps.length - 1)), MET.pro ? 0 : 1); };
+  $('mTap').onclick = () => { const n = performance.now(); MET.taps = MET.taps.filter(x => n - x < 2500).concat(n); if(MET.taps.length >= 2) setBpm(60000 / ((MET.taps.at(-1) - MET.taps[0]) / (MET.taps.length - 1)) * metUnit(), MET.pro ? 0 : 1); };
   /* ----- 박자 편집 ----- */
   const groupsFor = n => {   // n을 2와 3으로 나누는 묶음 (짧은 것부터 최대 4개)
     if(n < 5) return [];
@@ -1470,7 +1475,30 @@ function setMode(m){
     Object.assign(MET.adv, {num: p.num, den: p.den, lv: p.lv.slice(), sub: p.sub, grp: p.grp || ''}); MET.bpm = p.bpm; store.set('bpm', MET.bpm); msRender();
   });
   if(QP.has('met')){ setMode('met'); const fb = QP.get('mbeat'); if(fb !== null){ $('mPlay').setAttribute('aria-pressed', 'true'); MET.swing = -1; const a = $('mArm'); a.style.transition = 'none'; metUI(+fb, 0); } }
-}if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+/* ---------- 휴대폰 뒤로가기 버튼: 앱 안에서 한 단계씩 뒤로 ---------- */
+{
+  let guarded = false, lastBack = 0, toastT = 0;
+  const arm = () => { if(guarded) return; try{ history.pushState({jt: 1}, ''); guarded = true; }catch(e){} };
+  addEventListener('pointerdown', arm, true); addEventListener('keydown', arm, true);
+  const toast = msg => {
+    let t = $('toast'); if(!t){ t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2000);
+  };
+  const back = () => {   // 닫은 게 있으면 true
+    if(!$('mBpmIn').hidden){ $('mBpmIn').hidden = true; return true; }
+    for(const id of ['cSheet', 'mSheet', 'sheet']) if(!$(id).hidden){ $(id).hidden = true; return true; }
+    if(document.body.classList.contains('metro')){ setMode('tune'); return true; }
+    return false;
+  };
+  addEventListener('popstate', () => {
+    guarded = false;
+    if(back()){ arm(); return; }
+    if(!$('cover').hidden || Date.now() - lastBack < 2000){ history.back(); return; }   // 시작 화면이거나 2초 안에 한 번 더 → 닫기
+    lastBack = Date.now(); toast('뒤로가기 버튼을 한 번 더 누르면 앱이 종료됩니다'); arm();
+  });
+}
+if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 S.tuning = pickTuning();
 $('aVal').textContent = S.a4 + ' Hz';
