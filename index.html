@@ -73,6 +73,7 @@ body[data-s=low] .status,body[data-s=high] .status{color:var(--hot)}
 .key{position:absolute;border:0;background:none;padding:0}
 .chip{position:absolute;top:7px;width:30px;height:30px;border-radius:50%;background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.08);
   display:grid;place-items:center;font-size:14px;font-weight:650;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.chip .oc{display:inline-flex;align-items:flex-start;font-size:13px;letter-spacing:-.02em}.chip sup{font-size:9px;line-height:1;margin-top:-1px}
 .key.t .chip{background:var(--hot);border-color:var(--hot);color:#fff}
 body[data-s=ok] .key.t .chip{background:var(--ok);border-color:var(--ok)}
 body[data-s=idle] .key.t .chip{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -112,6 +113,38 @@ body.metro #brandSub{display:none}
 .trow input{flex:1;accent-color:var(--ink);height:28px}
 .sig{display:flex;align-items:center;gap:12px;margin-top:18px;color:var(--mute);font-size:14px}
 .mini#mSig{grid-template-columns:repeat(4,1fr)}
+#mMode{margin-bottom:8px}#mMode button{height:30px;padding:0 18px;font-size:13px}
+body.mpro #mMode button[data-p="1"][aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bpm .dec{font-size:.58em;color:var(--ink2)}
+#mBpmBox{position:relative}
+body.mpro #mBpmBox{cursor:pointer}
+#mBpmIn{position:absolute;inset:0;width:100%;border:0;border-bottom:2px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;text-align:center;outline:none;padding:0}
+.mhint{font-size:12px;color:var(--mute);margin-top:6px;text-align:center}
+.fine{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;margin-top:22px}
+.fine button{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:16px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.05);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.fine button.s{font-size:15px;font-weight:600;color:var(--ink2)}
+body.mpro .trow{margin-top:14px}
+body.mpro #mMinus,body.mpro #mPlus,body.mpro .sig,body.mpro #mAcc{display:none}
+.beats i.rest{background:none;border-style:dashed}
+.beats i.mid{width:14px;height:14px}
+.msig{display:flex;align-items:center;gap:8px;margin-top:6px}
+.msig output{font-size:24px;font-weight:700;min-width:36px;text-align:center;font-variant-numeric:tabular-nums}
+.msig .slash{font-size:28px;font-weight:300;color:var(--mute);margin:0 4px}
+#msDen{grid-template-columns:repeat(3,1fr)}
+.cpre button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cpre .pre{display:inline-flex;align-items:center;gap:2px;padding-right:4px}
+.cpre .pre i{font-style:normal;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;color:var(--mute);font-size:15px}
+.hrow{display:flex;justify-content:space-between;align-items:center}
+.hrow button{border:0;background:none;color:var(--ink);font-size:13px;font-weight:650;padding:4px 0}
+.lv{display:flex;gap:5px;align-items:flex-end;height:74px;margin-top:6px}
+.lv button{flex:1;min-width:0;height:100%;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:4px}
+.lv b{display:block;border-radius:6px;background:var(--ink)}
+.lv small{font-size:10.5px;color:var(--mute);text-align:center}
+.lv .l3 b{height:48px;background:var(--hot)}.lv .l2 b{height:32px}.lv .l1 b{height:16px;background:var(--tick2)}
+.lv .l0 b{height:16px;background:none;border:1.5px dashed var(--tick2)}
+.lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
+.lg.l3{background:var(--hot)}.lg.l2{background:var(--ink)}.lg.l1{background:var(--tick2)}.lg.l0{border:1.5px dashed var(--tick2)}
+#msSub{grid-template-columns:repeat(5,minmax(0,1fr))}#msSub button{font-size:15px;padding:0 4px}#msSub #msSubX{font-size:13px}
 .mbar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:26px}
 .play{width:72px;height:72px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .play svg{width:30px;height:30px}
@@ -138,6 +171,17 @@ body.metro #brandSub{display:none}
 .tl button{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 2px;border:0;border-bottom:1px solid var(--sep);background:none;text-align:left;font-weight:600}
 .tl button span{flex:1;color:var(--mute);font-size:14px;font-weight:400;text-align:right;white-space:nowrap}
 .tl button i{width:18px;font-style:normal;color:var(--ok);font-weight:700}
+.tl button span.cs{overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.ced{flex:none;font-size:13px;font-weight:650;border:1px solid var(--line);border-radius:9px;padding:5px 10px;color:var(--ink)}
+.cpre{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.cpre button{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--soft);color:var(--ink2)}
+.cr{display:flex;align-items:center;gap:8px;min-height:52px;border-bottom:1px solid var(--sep)}
+.cr .cn{width:48px;flex:none;font-size:13px;color:var(--mute);font-weight:600}
+.cr .btn.sq{width:38px;height:38px;flex:none}
+.cr select{flex:1;min-width:0;height:38px;border:0;background:none;color:var(--ink);font:700 17px system-ui,-apple-system,sans-serif;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none}
+.cr .cplay{width:38px;height:38px;flex:none}
+.cr .cplay svg{width:20px;height:20px}
+#ceSave{margin-top:14px}
 .step{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
 .step output{font-size:19px;font-weight:600;min-width:90px;text-align:center;font-variant-numeric:tabular-nums}
 .help{color:var(--ink2);font-size:15px}
@@ -188,7 +232,9 @@ a.go{text-decoration:none}
   </div>
 
   <section class="metro" id="metro" hidden aria-label="메트로놈">
-    <div class="bpm"><span id="mBpm">90</span><sub>BPM</sub></div>
+    <div class="mini" id="mMode" role="group" aria-label="메트로놈 모드"><button data-p="0">기본</button><button data-p="1">고급</button></div>
+    <div class="bpm" id="mBpmBox"><span id="mBpm">90</span><sub>BPM</sub><input id="mBpmIn" type="text" inputmode="decimal" enterkeyhint="done" aria-label="BPM 직접 입력" hidden></div>
+    <div class="mhint" id="mHint" hidden>숫자를 누르면 직접 입력해요</div>
     <div class="tempo" id="mTempo">Andante · 걷는 빠르기</div>
     <div class="pend" aria-hidden="true">
       <svg viewBox="0 0 260 120"><path d="M83.1 58.1 A73 73 0 0 1 176.9 58.1" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
@@ -196,6 +242,7 @@ a.go{text-decoration:none}
       <div class="arm" id="mArm"></div><div class="pivot"></div>
     </div>
     <div class="beats" id="mBeats"></div>
+    <div class="fine" id="mFine" hidden><button data-d="-1">−1</button><button data-d="-0.1" class="s">−0.1</button><button data-d="0.1" class="s">+0.1</button><button data-d="1">+1</button></div>
     <div class="trow">
       <button class="rb" id="mMinus" aria-label="느리게">−</button>
       <input type="range" id="mRange" min="30" max="240" step="1" value="90" aria-label="빠르기">
@@ -206,7 +253,9 @@ a.go{text-decoration:none}
       <button class="btn" id="mTap">탭 템포</button>
       <button class="play" id="mPlay" aria-label="시작" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></svg></button>
       <button class="btn" id="mAcc" aria-pressed="true"><i class="lamp"></i>첫 박 강조</button>
+      <button class="btn" id="mSigBtn" hidden>박자 <b id="mSigTxt">4/4</b><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
+    <div class="mhint" id="mRangeNote" hidden>20 ~ 300 BPM · 버튼을 길게 누르면 계속 바뀌어요</div>
   </section>
 
   <div class="read" aria-live="polite">
@@ -275,6 +324,43 @@ a.go{text-decoration:none}
   </div>
 </div>
 
+<div class="sheet" id="mSheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="박자 편집">
+    <div class="grab"></div>
+    <div class="top"><h2>박자 편집</h2><button class="ib" id="msClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <h2>박자표</h2>
+    <div class="msig"><button class="btn sq" id="msDn" aria-label="박 수 줄이기">−</button><output id="msNum">4</output><button class="btn sq" id="msUp" aria-label="박 수 늘리기">+</button>
+      <span class="slash">/</span><div class="mini" id="msDen" role="group" aria-label="음표 단위"><button data-v="4">4</button><button data-v="8">8</button><button data-v="16">16</button></div></div>
+    <div class="cpre" id="msGrp"></div>
+    <div class="help"><p id="msGrpHelp">박 수는 1~16. 묶음을 고르면 강세 위치를 자동으로 잡아 줘요.</p></div>
+    <h2 class="hrow">박마다 소리 <button id="msSame">모두 같게</button></h2>
+    <div class="lv" id="msLv"></div>
+    <div class="help"><p>막대를 누를 때마다 바뀌어요: <i class="lg l3"></i>강 <i class="lg l2"></i>중 <i class="lg l1"></i>약 <i class="lg l0"></i>쉼</p></div>
+    <h2>박 쪼개기</h2>
+    <div class="mini wide" id="msSub" role="group" aria-label="박 쪼개기"><button data-v="1">안 함</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5" id="msSubX">5~8</button></div>
+    <div class="help"><p>한 박을 2·3·4…로 나눠 작은 소리로 같이 쳐 줘요. 3은 셋잇단이에요.</p></div>
+    <h2 class="hrow">저장한 박자 <button id="msSave">+ 지금 박자 저장</button></h2>
+    <div class="cpre" id="msPre"></div>
+  </div>
+</div>
+
+<div class="sheet" id="cSheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="커스텀 튜닝">
+    <div class="grab"></div>
+    <div class="top"><h2>커스텀 튜닝</h2><button class="ib" id="ceClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <h2>줄 수 (1~12)</h2>
+    <div class="step"><button class="btn sq" id="ceDn" aria-label="줄 빼기">−</button><output id="ceN">6줄</output><button class="btn sq" id="ceUp" aria-label="줄 더하기">+</button></div>
+    <div class="help"><p>줄을 늘리면 맨 위에 낮은 줄이 더해져요.</p></div>
+    <div class="cpre" id="cePre"><button data-p="std">표준에서 시작</button><button data-p="seven">7현 기타</button><button data-p="twelve">12현 기타</button></div>
+    <h2>줄마다 음 (− + 는 반음씩)</h2>
+    <div id="ceList"></div>
+    <div class="help"><p>음을 누르면 목록에서 바로 고를 수 있어요. 고를 수 있는 음은 A1(55Hz)부터 E6까지예요.</p></div>
+    <button class="go" id="ceSave">저장하고 튜닝하기</button>
+  </div>
+</div>
+
 <div class="sheet" id="sheet" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-label="설정">
     <div class="grab"></div>
@@ -309,6 +395,10 @@ const QP = new URLSearchParams(location.search), TEST = QP.get('test');
 if(QP.has('preview')) document.documentElement.classList.add('pv');
 const T = (id, name, sub, m, flat) => ({id, name, sub, m, flat: !!flat});
 const CHROM = T('chrom', '크로매틱', '모든 음, 반음 단위', null);
+/* 커스텀 튜닝: 줄 1~12개, 낮은 줄부터 저장 (일반 기타) */
+const CUS_LO = 33, CUS_HI = 88;   // A1(55Hz) ~ E6 : 휴대폰 마이크로 안정적으로 잡히는 범위
+const CUSTOM = T('custom', '커스텀', '', null);
+try{ const a = JSON.parse(localStorage.getItem('jt.custom') || 'null'); if(Array.isArray(a) && a.length >= 1 && a.length <= 12 && a.every(v => Number.isInteger(v) && v >= CUS_LO && v <= CUS_HI)) CUSTOM.m = a; }catch(e){}
 const INST = {
   acoustic: {name:'일반 기타', head:'a3', tunings:[
     T('std','표준 튜닝','E A D G B E',[40,45,50,55,59,64]),
@@ -316,7 +406,7 @@ const INST = {
     T('dropd','드롭 D','D A D G B E',[38,45,50,55,59,64]),
     T('dadgad','DADGAD','D A D G A D',[38,45,50,55,57,62]),
     T('openg','오픈 G','D G D G B D',[38,43,50,55,59,62]),
-    T('opend','오픈 D','D A D F♯ A D',[38,45,50,54,57,62]), CHROM]},
+    T('opend','오픈 D','D A D F♯ A D',[38,45,50,54,57,62]), CHROM, CUSTOM]},
   electric: {name:'일렉 기타', head:'e6', tunings:[
     T('std','표준 튜닝','E A D G B E',[40,45,50,55,59,64]),
     T('half','반음 내림','E♭ A♭ D♭ G♭ B♭ E♭',[39,44,49,54,58,63],1),
@@ -381,6 +471,20 @@ const HEADS2 = {
     gauge:[1.6,2,1.8,1.5], wound:0, sc:'#efe9dc', pc:'#efe9dc', btn:'chrome', btn2:'uke', bush:'hex', br:[12,9]}
 };
 Object.assign(HEADS, HEADS2);   // 실제 사진 기반 헤드를 기본으로 사용
+/* 커스텀: 줄 수(1~12)에 맞춰 일반 기타 헤드를 늘이거나 줄이기 (왼쪽에 낮은 줄부터 위로, 오른쪽은 위에서 아래로) */
+function customHead(m){
+  const n = m.length, L = Math.ceil(n / 2), R = n - L, base = HEADS2.a3, gap = 57;
+  const rows = Math.max(L, 3), nutY = 262 + (rows - 3) * gap, top = nutY - 70 - (L - 1) * gap, tl = Math.max(1, rows - 1);
+  const posts = [];
+  for(let i = 0; i < L; i++) posts.push([143 - 8 * i / tl, nutY - 70 - i * gap]);
+  for(let j = 0; j < R; j++){ const y = top + j * gap; posts.push([185 - 8 * j / tl, y]); }
+  const sp = n > 1 ? Math.min(10, 52 / (n - 1)) : 0;
+  return Object.assign({}, base, {h: nutY + 58, nutY, posts,
+    nut: m.map((_, i) => 160 + (i - (n - 1) / 2) * sp),
+    gauge: m.map(v => Math.max(.8, Math.min(2.8, 2.6 - (v - 40) * .07))),
+    body: `M130 ${nutY} L112 40 Q111 22 126 21 Q160 18 194 21 Q209 22 208 40 L190 ${nutY} Z`,
+    keyX: i => i < L ? 86 : 234, labX: i => i < L ? 32 : 288, wound: 0, woundF: m.map(v => v < 56)});
+}
 const WOODS = {
   ebony:     {d:[14,11,10],  l:[66,53,46],   freq:.22, lines:.55, fib:.55, fig:0},
   rosewood:  {d:[30,18,12],  l:[110,66,42],  freq:.26, lines:.6,  fib:.55, fig:0},
@@ -411,7 +515,7 @@ const S = {
   heard: 0, okSince: 0, done: new Set(), state: 'idle'
 };
 window.__tuner = S;
-const pickTuning = () => { const L = INST[S.inst].tunings; return L.find(t => t.id === store.get('tuning.' + S.inst, 'std')) || L[0]; };
+const pickTuning = () => { const L = INST[S.inst].tunings, t = L.find(t => t.id === store.get('tuning.' + S.inst, 'std')); return t && (t !== CUSTOM || CUSTOM.m) ? t : L[0]; };
 const isUkeStd = () => S.inst === 'uke' && S.tuning.id === 'std';
 const M = () => { const m = S.tuning.m; if(!m) return null; return isUkeStd() && S.lowG ? [55].concat(m.slice(1)) : m; };
 const freqOf = m => S.a4 * Math.pow(2, (m - 69) / 12);
@@ -478,7 +582,7 @@ function chrome(g, y, h){
 function metalBar(g, x, y, w, h, r){ rrect(g, x, y, w, h, r); g.fillStyle = chrome(g, y, h); g.fill(); g.lineWidth = .5; g.strokeStyle = 'rgba(0,0,0,.28)'; g.stroke(); }
 let GEO = null;
 function geometry(){
-  const H = HEADS[INST[S.inst].head], body = new Path2D(H.body);
+  const H = S.tuning === CUSTOM && CUSTOM.m ? customHead(CUSTOM.m) : HEADS[INST[S.inst].head], body = new Path2D(H.body);
   const nl = edgeX(body, 160, H.nutY - 1, -1), nr = edgeX(body, 160, H.nutY - 1, 1);
   const edges = H.posts.map(([x,y], i) => edgeX(body, x, y, H.keyX(i) < x ? -1 : 1));
   const board = new Path2D(); board.moveTo(nl + 1, H.nutY - 1); board.lineTo(nr - 1, H.nutY - 1); board.lineTo(nr + 3, H.h + 2); board.lineTo(nl - 3, H.h + 2); board.closePath();
@@ -649,7 +753,7 @@ function drawTuner2(g, type, kx, y, side, e, s){
   g.restore();
 }
 const lowGNow = () => S.inst === 'uke' && S.lowG && isUkeStd();
-const isWound = i => lowGNow() ? i === 0 : i < GEO.H.wound;
+const isWound = i => GEO.H.woundF ? GEO.H.woundF[i] : lowGNow() ? i === 0 : i < GEO.H.wound;
 function renderBase(){
   const {H, body, board, nl, nr, edges, s} = GEO, g = $('base').getContext('2d');
   g.setTransform(s, 0, 0, s, 0, 0); g.clearRect(0, 0, 320, H.h);
@@ -806,7 +910,8 @@ function syncPegs(){
   for(let i = 0; i < n; i++){
     const b = $('key' + i); if(!b) continue;
     const nm = nameOf(m[i]), on = S.idx === i && (S.manual !== null || S.state !== 'idle');
-    b.firstChild.textContent = nm.n;
+    const dup = m.some((v, j) => j !== i && v !== m[i] && nameOf(v).n === nm.n);
+    b.firstChild.innerHTML = dup ? `<span class="oc">${nm.n}<sup>${nm.o}</sup></span>` : nm.n;
     b.setAttribute('aria-label', `${n - i}번줄 ${nm.n}${S.manual === i ? ', 선택됨' : ''}`);
     b.classList.toggle('t', on);
     b.classList.toggle('done', S.done.has(i));
@@ -1032,13 +1137,67 @@ $('refBtn').addEventListener('click', () => {
 /* ---------- 설정 ---------- */
 function renderTunings(){
   $('tlTitle').textContent = INST[S.inst].name + ' 튜닝';
-  $('tl').innerHTML = INST[S.inst].tunings.map(t => `<button data-id="${t.id}" aria-pressed="${t === S.tuning}"><i>${t === S.tuning ? '✓' : ''}</i>${t.name}<span>${t.sub}</span></button>`).join('');
+  CUSTOM.sub = CUSTOM.m ? CUSTOM.m.map(v => nameOf(v).n).join(' ') : '줄 수와 음을 직접 정해요';
+  $('tl').innerHTML = INST[S.inst].tunings.map(t => `<button data-id="${t.id}" aria-pressed="${t === S.tuning}"><i>${t === S.tuning ? '✓' : ''}</i>${t.name}<span${t === CUSTOM ? ' class="cs"' : ''}>${t.sub}</span>${t === CUSTOM && CUSTOM.m ? '<b class="ced" data-ed="1">편집</b>' : ''}</button>`).join('');
 }
 $('tl').addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
-  S.tuning = INST[S.inst].tunings.find(t => t.id === b.dataset.id); store.set('tuning.' + S.inst, S.tuning.id);
-  resetRun(); renderTunings(); syncMode(); if(S.state !== 'idle') setState('idle');
+  const t = INST[S.inst].tunings.find(t => t.id === b.dataset.id);
+  if(t === CUSTOM && (!CUSTOM.m || e.target.closest('[data-ed]'))){ openCustom(); return; }
+  useTuning(t);
 });
+function useTuning(t){
+  S.tuning = t; store.set('tuning.' + S.inst, t.id);
+  resetRun(); renderTunings(); buildHead(); syncMode(); if(S.state !== 'idle') setState('idle');
+}
+/* ---------- 커스텀 편집 ---------- */
+let CE = null;   // 편집 중인 줄 (낮은 줄부터)
+const CPRE = {std:[40,45,50,55,59,64], seven:[35,40,45,50,55,59,64], twelve:[52,40,57,45,62,50,67,55,59,59,64,64]};
+function noteLabel(v){ const n = nameOf(v); return `${n.n}${n.o} · ${n.s}`; }
+function renderCustom(){
+  const n = CE.length;
+  $('ceN').textContent = n + '줄';
+  $('ceDn').disabled = n <= 1; $('ceUp').disabled = n >= 12;
+  let opts = ''; for(let v = CUS_LO; v <= CUS_HI; v++) opts += `<option value="${v}">${noteLabel(v)}</option>`;
+  $('ceList').innerHTML = CE.map((v, i) => `<div class="cr"><span class="cn">${n - i}번줄</span>
+    <button class="btn sq" data-d="-1" data-i="${i}" aria-label="${n - i}번줄 반음 내리기">−</button>
+    <select data-i="${i}" aria-label="${n - i}번줄 음">${opts}</select>
+    <button class="btn sq" data-d="1" data-i="${i}" aria-label="${n - i}번줄 반음 올리기">+</button>
+    <button class="ib cplay" data-p="${i}" aria-label="${n - i}번줄 음 듣기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/></svg></button></div>`).reverse().join('');
+  $('ceList').querySelectorAll('select').forEach(x => { x.value = CE[+x.dataset.i]; });
+}
+function openCustom(){
+  CE = (CUSTOM.m || CPRE.std).slice();
+  $('sheet').hidden = true; $('cSheet').hidden = false; renderCustom();
+}
+function playNote(v){
+  try{
+    const c = ensureCtx(), f = freqOf(v), t = c.currentTime;
+    const o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain();
+    o.type = 'sawtooth'; o.frequency.value = f;
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(f * 8, t); lp.frequency.exponentialRampToValueAtTime(f * 1.5, t + 1.2);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.4, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+    o.connect(lp); lp.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 1.7);
+  }catch(e){}
+}
+{
+  const clamp = v => Math.max(CUS_LO, Math.min(CUS_HI, v));
+  $('ceDn').onclick = () => { if(CE.length > 1){ CE.shift(); renderCustom(); } };
+  $('ceUp').onclick = () => { if(CE.length < 12){ CE.unshift(clamp(CE[0] - 5)); renderCustom(); } };
+  $('cePre').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; CE = CPRE[b.dataset.p].slice(); renderCustom(); });
+  $('ceList').addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.p !== undefined){ playNote(CE[+b.dataset.p]); return; }
+    const i = +b.dataset.i; CE[i] = clamp(CE[i] + +b.dataset.d); renderCustom(); playNote(CE[i]);
+  });
+  $('ceList').addEventListener('change', e => { const x = e.target.closest('select'); if(!x) return; CE[+x.dataset.i] = +x.value; playNote(CE[+x.dataset.i]); });
+  $('ceSave').onclick = () => {
+    CUSTOM.m = CE.slice(); store.set('custom', JSON.stringify(CUSTOM.m));
+    $('cSheet').hidden = true; useTuning(CUSTOM);
+  };
+  $('ceClose').onclick = () => { $('cSheet').hidden = true; };
+  $('cSheet').addEventListener('click', e => { if(e.target.id === 'cSheet') $('cSheet').hidden = true; });
+}
 function setA4(v){ S.a4 = Math.min(450, Math.max(430, v)); store.set('a4b', S.a4); $('aVal').textContent = S.a4 + ' Hz'; S.done.clear(); syncPegs(); showTarget(); }
 $('aDn').onclick = () => setA4(S.a4 - 1);
 $('aUp').onclick = () => setA4(S.a4 + 1);
@@ -1168,22 +1327,43 @@ $('installBtn').onclick = async () => {
   }
 }
 /* ---------- 메트로놈 (?met 으로 바로 열기) ---------- */
-const MET = {bpm: Math.min(240, Math.max(30, +store.get('bpm', 90) || 90)), beats: +store.get('beats', 4) || 4, acc: store.get('acc', '1') === '1', on: false, ctx: null, next: 0, beat: 0, timer: 0, taps: [], swing: 1};
+const MET = {bpm: Math.min(300, Math.max(20, +store.get('bpm', 90) || 90)), beats: +store.get('beats', 4) || 4, acc: store.get('acc', '1') === '1', on: false, ctx: null, next: 0, beat: 0, timer: 0, taps: [], swing: 1,
+  pro: store.get('mpro', '0') === '1', adv: {num: 4, den: 4, lv: [3, 1, 1, 1], sub: 1, grp: ''}};
+try{ const a = JSON.parse(store.get('madv', 'null')); if(a && a.num >= 1 && a.num <= 16 && Array.isArray(a.lv) && a.lv.length === a.num) MET.adv = Object.assign(MET.adv, a); }catch(e){}
+if(!MET.pro) MET.bpm = Math.min(240, Math.max(30, MET.bpm));
+const r1 = v => Math.round(v * 10) / 10;
+const fmtBpm = v => Number.isInteger(r1(v)) ? String(r1(v)) : String(r1(v).toFixed(1));
+const metBeats = () => MET.pro ? MET.adv.num : MET.beats;
+// 박마다 소리 세기: 3=강, 2=중, 1=약, 0=쉼
+const metLv = i => MET.pro ? MET.adv.lv[i] : !MET.acc ? 1 : i === 0 ? 3 : (MET.beats === 6 && i === 3) ? 2 : 1;
+const saveAdv = () => store.set('madv', JSON.stringify(MET.adv));
 const TEMPO = [[60, 'Largo', '아주 느리게'], [76, 'Adagio', '느리게'], [108, 'Andante', '걷는 빠르기'], [120, 'Moderato', '보통 빠르기'], [156, 'Allegro', '빠르게'], [176, 'Vivace', '아주 빠르게'], [999, 'Presto', '매우 빠르게']];
 function metView(){
-  $('mBpm').textContent = MET.bpm; $('mRange').value = MET.bpm;
+  document.body.classList.toggle('mpro', MET.pro);
+  document.querySelectorAll('#mMode button').forEach(x => x.setAttribute('aria-pressed', (x.dataset.p === '1') === MET.pro));
+  const bs = fmtBpm(MET.bpm).split('.');
+  $('mBpm').innerHTML = bs[0] + (bs[1] ? `<span class="dec">.${bs[1]}</span>` : '');
+  const rg = $('mRange'); rg.min = MET.pro ? 20 : 30; rg.max = MET.pro ? 300 : 240; rg.step = MET.pro ? .1 : 1; rg.value = MET.bpm;
+  $('mFine').hidden = $('mHint').hidden = $('mRangeNote').hidden = $('mSigBtn').hidden = !MET.pro;
+  $('mSigTxt').textContent = `${MET.adv.num}/${MET.adv.den}`;
   const tr = TEMPO.find(r => MET.bpm < r[0]); $('mTempo').textContent = `${tr[1]} · ${tr[2]}`;
-  const b = $('mBeats');
-  if(b.children.length !== MET.beats) b.innerHTML = Array.from({length: MET.beats}, (_, i) => `<i class="${i === 0 || (MET.beats === 6 && i === 3) ? 'acc' : ''}"></i>`).join('');
+  const b = $('mBeats'), n = metBeats();
+  const key = Array.from({length: n}, (_, i) => metLv(i)).join('') + MET.pro;
+  if(b.dataset.k !== key){ b.dataset.k = key; b.innerHTML = Array.from({length: n}, (_, i) => { const l = metLv(i); return `<i class="${l === 3 ? 'acc' : l === 2 ? 'mid' : l === 0 ? 'rest' : ''}"></i>`; }).join(''); }
+  b.style.gap = n > 12 ? '6px' : n > 9 ? '9px' : '';
   document.querySelectorAll('#mSig button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.b === MET.beats));
   $('mAcc').setAttribute('aria-pressed', MET.acc);
   $('mPlay').setAttribute('aria-pressed', MET.on); $('mPlay').setAttribute('aria-label', MET.on ? '정지' : '시작');
 }
-const setBpm = v => { MET.bpm = Math.max(30, Math.min(240, Math.round(v))); store.set('bpm', MET.bpm); metView(); };
+const setBpm = (v, step) => {
+  v = MET.pro ? Math.max(20, Math.min(300, v)) : Math.max(30, Math.min(240, v));
+  MET.bpm = step === 1 ? Math.round(v) : r1(v); store.set('bpm', MET.bpm); metView();
+};
+// lvl: 3=강 2=중 1=약 0=쪼갠 박(작게)
 function metClick(time, lvl){
   const c = MET.ctx, o = c.createOscillator(), g = c.createGain();
-  o.type = 'sine'; o.frequency.value = lvl === 2 ? 1760 : lvl === 1 ? 1320 : 1000;
-  g.gain.setValueAtTime(.0001, time); g.gain.exponentialRampToValueAtTime(lvl === 2 ? .9 : .5, time + .002); g.gain.exponentialRampToValueAtTime(.0001, time + .05);
+  o.type = 'sine'; o.frequency.value = [760, 1000, 1320, 1760][lvl];
+  g.gain.setValueAtTime(.0001, time); g.gain.exponentialRampToValueAtTime([.22, .5, .6, .9][lvl], time + .002); g.gain.exponentialRampToValueAtTime(.0001, time + (lvl ? .05 : .035));
   o.connect(g); g.connect(c.destination); o.start(time); o.stop(time + .06);
 }
 function metUI(i, dur){
@@ -1193,8 +1373,9 @@ function metUI(i, dur){
 function metSched(){
   const c = MET.ctx;
   while(MET.next < c.currentTime + .12){
-    const spb = 60 / MET.bpm, i = MET.beat % MET.beats;
-    metClick(MET.next, !MET.acc ? 0 : i === 0 ? 2 : (MET.beats === 6 && i === 3) ? 1 : 0);
+    const spb = 60 / MET.bpm, n = metBeats(), i = MET.beat % n, l = metLv(i), sub = MET.pro ? MET.adv.sub : 1;
+    if(l > 0) metClick(MET.next, l);
+    for(let k = 1; k < sub; k++) metClick(MET.next + spb * k / sub, 0);
     setTimeout(() => { if(MET.on) metUI(i, spb); }, Math.max(0, (MET.next - c.currentTime) * 1000));
     MET.next += spb; MET.beat++;
   }
@@ -1222,9 +1403,72 @@ function setMode(m){
   $('mPlay').onclick = () => MET.on ? metStop() : metStart();
   $('mMinus').onclick = () => setBpm(MET.bpm - 1); $('mPlus').onclick = () => setBpm(MET.bpm + 1);
   $('mRange').oninput = e => setBpm(+e.target.value);
+  $('mMode').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; MET.pro = b.dataset.p === '1'; store.set('mpro', MET.pro ? '1' : '0'); MET.beat = 0; setBpm(MET.bpm); });
+  // −0.1 / +0.1 : 길게 누르면 계속
+  let rpt = 0;
+  const stopRpt = () => { clearTimeout(rpt); clearInterval(rpt); rpt = 0; };
+  $('mFine').addEventListener('pointerdown', e => {
+    const b = e.target.closest('button'); if(!b) return; e.preventDefault(); const d = +b.dataset.d;
+    setBpm(MET.bpm + d); stopRpt(); rpt = setTimeout(() => { rpt = setInterval(() => setBpm(MET.bpm + d), 70); }, 400);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => $('mFine').addEventListener(t, stopRpt));
+  // 큰 숫자를 눌러 직접 입력
+  $('mBpmBox').addEventListener('click', () => {
+    if(!MET.pro) return; const x = $('mBpmIn'); if(!x.hidden) return;
+    x.value = fmtBpm(MET.bpm); x.hidden = false; x.focus(); x.select();
+  });
+  const doneIn = () => { const x = $('mBpmIn'); if(x.hidden) return; const v = parseFloat(x.value.replace(',', '.')); x.hidden = true; if(isFinite(v)) setBpm(v); };
+  $('mBpmIn').addEventListener('blur', doneIn);
+  $('mBpmIn').addEventListener('keydown', e => { if(e.key === 'Enter') { e.preventDefault(); $('mBpmIn').blur(); } else if(e.key === 'Escape'){ $('mBpmIn').hidden = true; } });
   $('mSig').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; MET.beats = +b.dataset.b; store.set('beats', MET.beats); MET.beat = 0; metView(); });
   $('mAcc').onclick = () => { MET.acc = !MET.acc; store.set('acc', MET.acc ? '1' : '0'); metView(); };
-  $('mTap').onclick = () => { const n = performance.now(); MET.taps = MET.taps.filter(x => n - x < 2500).concat(n); if(MET.taps.length >= 2) setBpm(60000 / ((MET.taps.at(-1) - MET.taps[0]) / (MET.taps.length - 1))); };
+  $('mTap').onclick = () => { const n = performance.now(); MET.taps = MET.taps.filter(x => n - x < 2500).concat(n); if(MET.taps.length >= 2) setBpm(60000 / ((MET.taps.at(-1) - MET.taps[0]) / (MET.taps.length - 1)), MET.pro ? 0 : 1); };
+  /* ----- 박자 편집 ----- */
+  const groupsFor = n => {   // n을 2와 3으로 나누는 묶음 (짧은 것부터 최대 4개)
+    if(n < 5) return [];
+    const out = [], go = (r, a) => { if(out.length > 400) return; if(r === 0){ out.push(a); return; } if(r >= 2) go(r - 2, a.concat(2)); if(r >= 3) go(r - 3, a.concat(3)); };
+    go(n, []);
+    out.sort((a, b) => a.length - b.length || b[0] - a[0]);
+    return out.slice(0, 4).map(a => a.join('+'));
+  };
+  const lvFromGroup = (n, g) => { const lv = Array(n).fill(1); let p = 0; g.split('+').map(Number).forEach((x, k) => { lv[p] = k === 0 ? 3 : 2; p += x; }); return lv; };
+  const defaultLv = (n, d) => d === 8 && n % 3 === 0 && n > 3 ? lvFromGroup(n, Array(n / 3).fill(3).join('+')) : Array.from({length: n}, (_, i) => i === 0 ? 3 : 1);
+  function msRender(){
+    const A = MET.adv;
+    $('msNum').textContent = A.num; $('msDn').disabled = A.num <= 1; $('msUp').disabled = A.num >= 16;
+    document.querySelectorAll('#msDen button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.v === A.den));
+    const gs = groupsFor(A.num);
+    $('msGrp').innerHTML = gs.map(g => `<button data-g="${g}" aria-pressed="${g === A.grp}">${g}</button>`).join('');
+    $('msGrp').hidden = !gs.length;
+    $('msLv').innerHTML = A.lv.map((l, i) => `<button class="l${l}" data-i="${i}" aria-label="${i + 1}박 ${['쉼', '약', '중', '강'][l]}"><b></b><small>${i + 1}</small></button>`).join('');
+    document.querySelectorAll('#msSub button').forEach(x => { const v = +x.dataset.v; x.setAttribute('aria-pressed', v === A.sub || (v === 5 && A.sub >= 5)); });
+    $('msSubX').textContent = A.sub >= 5 ? A.sub + '개' : '5~8';
+    const P = JSON.parse(store.get('mpre', '[]') || '[]');
+    $('msPre').innerHTML = P.length ? P.map((p, k) => `<span class="pre"><button data-k="${k}">${p.name}</button><i data-x="${k}" role="button" aria-label="${p.name} 지우기">×</i></span>`).join('') : '<span class="mhint" style="margin:4px 0 0">아직 없어요 · 자주 쓰는 박자를 저장해 두세요</span>';
+    saveAdv(); MET.beat = MET.on ? MET.beat % A.num : 0; metView();
+  }
+  const setNum = n => { const A = MET.adv; A.num = n; A.lv = defaultLv(n, A.den); A.grp = ''; msRender(); };
+  $('mSigBtn').onclick = () => { msRender(); $('mSheet').hidden = false; };
+  $('msClose').onclick = () => { $('mSheet').hidden = true; };
+  $('mSheet').addEventListener('click', e => { if(e.target.id === 'mSheet') $('mSheet').hidden = true; });
+  $('msDn').onclick = () => { if(MET.adv.num > 1) setNum(MET.adv.num - 1); };
+  $('msUp').onclick = () => { if(MET.adv.num < 16) setNum(MET.adv.num + 1); };
+  $('msDen').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; MET.adv.den = +b.dataset.v; if(!MET.adv.grp) MET.adv.lv = defaultLv(MET.adv.num, MET.adv.den); msRender(); });
+  $('msGrp').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; MET.adv.grp = b.dataset.g; MET.adv.lv = lvFromGroup(MET.adv.num, b.dataset.g); msRender(); });
+  $('msLv').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; const i = +b.dataset.i; MET.adv.lv[i] = (MET.adv.lv[i] + 3) % 4; MET.adv.grp = ''; msRender(); });
+  $('msSame').onclick = () => { MET.adv.lv = MET.adv.lv.map(() => 2); MET.adv.grp = ''; msRender(); };
+  $('msSub').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; let v = +b.dataset.v; if(v === 5) v = MET.adv.sub >= 5 && MET.adv.sub < 8 ? MET.adv.sub + 1 : 5; MET.adv.sub = v; msRender(); });
+  $('msSave').onclick = () => {
+    const A = MET.adv, name = (prompt('저장할 이름', `${A.num}/${A.den} · ${fmtBpm(MET.bpm)}`) || '').trim().slice(0, 20); if(!name) return;
+    const P = JSON.parse(store.get('mpre', '[]') || '[]'); P.push({name, num: A.num, den: A.den, lv: A.lv.slice(), sub: A.sub, grp: A.grp, bpm: MET.bpm});
+    store.set('mpre', JSON.stringify(P.slice(-20))); msRender();
+  };
+  $('msPre').addEventListener('click', e => {
+    const P = JSON.parse(store.get('mpre', '[]') || '[]'), x = e.target.closest('[data-x]'), b = e.target.closest('button');
+    if(x){ if(confirm(`'${P[+x.dataset.x].name}' 을(를) 지울까요?`)){ P.splice(+x.dataset.x, 1); store.set('mpre', JSON.stringify(P)); msRender(); } return; }
+    if(!b) return; const p = P[+b.dataset.k]; if(!p) return;
+    Object.assign(MET.adv, {num: p.num, den: p.den, lv: p.lv.slice(), sub: p.sub, grp: p.grp || ''}); MET.bpm = p.bpm; store.set('bpm', MET.bpm); msRender();
+  });
   if(QP.has('met')){ setMode('met'); const fb = QP.get('mbeat'); if(fb !== null){ $('mPlay').setAttribute('aria-pressed', 'true'); MET.swing = -1; const a = $('mArm'); a.style.transition = 'none'; metUI(+fb, 0); } }
 }if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
