@@ -1016,6 +1016,36 @@ function ensureCtx(){
   if(ctx.state === 'suspended') ctx.resume();
   return ctx;
 }
+/* 마이크 연결 (끊기면 다시 연결할 때도 사용) */
+async function openMic(){
+  const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
+  if(S.src){ try{ S.src.disconnect(); }catch(e){} }
+  if(S.stream) S.stream.getTracks().forEach(t => t.stop());
+  S.stream = stream; S.src = ctx.createMediaStreamSource(stream); S.src.connect(S.hp);
+}
+/* 지킴이: 오디오가 잠들었거나 마이크 소리가 아예 안 들어오면 스스로 다시 깨우기 */
+let lastWake = 0, zeroSince = 0, reopening = false;
+function wakeAudio(now){
+  if(!ctx || now - lastWake < 500) return; lastWake = now;
+  ctx.resume().catch(() => {});
+  try{   // 들리지 않는 아주 짧은 소리로 출력 장치 깨우기 (스피커 버튼을 누른 것과 같은 효과)
+    const o = ctx.createOscillator(), g = ctx.createGain(); g.gain.value = 0.00001;
+    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + .05);
+  }catch(e){}
+}
+function watchInput(now){
+  if(TEST || reopening) return;
+  const t = S.stream && S.stream.getAudioTracks()[0], dead = !t || t.readyState === 'ended';
+  if(lastRms === 0 || dead){ if(!zeroSince) zeroSince = now; } else zeroSince = 0;
+  if(zeroSince && now - zeroSince > 1200){
+    zeroSince = now; wakeAudio(now);
+    if(dead || t.muted || now - (S.micAt || 0) > 4000){   // 깨워도 계속 조용하면 마이크 다시 연결 (최대 4초에 한 번)
+      S.micAt = now; reopening = true; openMic().catch(() => {}).finally(() => { reopening = false; });
+    }
+  }
+}
+// 화면 아무 데나 눌러도 깨우기
+addEventListener('pointerdown', () => { if(running && ctx && ctx.state !== 'running') wakeAudio(performance.now() + 1000); }, true);
 async function start(){
   const go = $('goBtn'), err = $('err');
   go.disabled = true; err.hidden = true;
@@ -1025,15 +1055,17 @@ async function start(){
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400;
     an = ctx.createAnalyser(); an.fftSize = 2048; buf = new Float32Array(an.fftSize);
     hp.connect(lp); lp.connect(an);
+    // 소리를 내보내는 길도 하나 열어 두기(소리 0): 듣기만 하면 오디오 처리를 시작하지 않는 휴대폰이 있어서
+    const sink = ctx.createGain(); sink.gain.value = 0; an.connect(sink); sink.connect(ctx.destination);
+    S.hp = hp; S.ctx = ctx;
     if(TEST){
       const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = +TEST; o.connect(hp); o.start();
       S.testOsc = o;
     }else{
       if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ const x = new Error('nomedia'); x.name = 'NoMedia'; throw x; }
-      const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
-      ctx.createMediaStreamSource(stream).connect(hp);
+      await openMic();
     }
-    await ctx.resume();
+    await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 800))]);   // 깨우기가 늦어도 화면은 넘어가고, 아래 지킴이가 계속 깨움
     $('cover').hidden = true; running = true;
     requestAnimationFrame(loop); keepAwake();
   }catch(e){
@@ -1050,7 +1082,7 @@ async function keepAwake(){
 }
 document.addEventListener('visibilitychange', () => {
   if(!ctx || !running) return;
-  if(document.hidden) ctx.suspend(); else { ctx.resume(); keepAwake(); }
+  if(document.hidden) ctx.suspend(); else { ctx.resume().catch(() => {}); keepAwake(); zeroSince = 0; }
 });
 
 function median(a){ const s = a.slice().sort((x, y) => x - y); return s[s.length >> 1]; }
@@ -1116,8 +1148,8 @@ function setState(st){
 function loop(now){
   if(!running) return;
   requestAnimationFrame(loop);
-  if(ctx.state !== 'running') return;
-  if(++frame % 2 === 0) analyse(now);
+  if(ctx.state !== 'running'){ if(!document.hidden) wakeAudio(now); return; }
+  if(++frame % 2 === 0){ analyse(now); watchInput(now); }
   const idle = S.state === 'idle', ok = S.state === 'ok';
   const target = idle || ok ? 0 : Math.max(-50, Math.min(50, S.cents));   // 맞으면 바늘을 가운데에 고정
   S.disp += (target - S.disp) * (idle ? 0.06 : 0.1);
