@@ -44,7 +44,7 @@ header{display:flex;align-items:center;gap:10px;height:52px}
 .ib svg{width:22px;height:22px}
 .kakao{background:#fff8dc;border:1px solid #efe2a8;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:6px}
 .kakao a{color:#7a5b00;font-weight:700}
-.tabs{display:flex;justify-content:space-between;gap:4px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;justify-content:space-around;gap:4px;border-bottom:1px solid var(--line)}
 .tabs button{position:relative;height:44px;border:0;background:none;color:var(--mute);font-size:clamp(13.5px,3.9vw,15px);font-weight:600;padding:0 2px;white-space:nowrap;letter-spacing:-.02em;transition:color .2s}
 .tabs button[aria-pressed=true]{color:var(--ink)}
 .tabs button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);border-radius:1px}
@@ -79,6 +79,8 @@ body[data-s=ok] .key.t .chip{background:var(--ok);border-color:var(--ok)}
 body[data-s=idle] .key.t .chip{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .key.done .chip::after{content:"";position:absolute;right:-2px;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
 .chromnote{text-align:center;color:var(--mute);padding:40px 12px;font-size:15px}
+.gtype{display:flex;justify-content:center;margin-top:10px}.gtype .mini button{height:30px;padding:0 18px;font-size:13.5px}
+body.metro .gtype{display:none!important}
 .gsel{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:2px;color:var(--mute);font-size:14px}
 .mini{display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;border-radius:10px;background:var(--soft)}
 .mini button{height:34px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap}
@@ -230,8 +232,10 @@ a.go{text-decoration:none}
   </header>
 
   <div class="tabs" id="tabs" role="group" aria-label="악기">
-    <button data-i="acoustic">일반 기타</button><button data-i="electric">일렉 기타</button><button data-i="uke">우쿨렐레</button><button data-i="violin">바이올린</button><button data-i="chrom">크로매틱</button>
+    <button data-i="guitar">기타</button><button data-i="uke">우쿨렐레</button><button data-i="violin">바이올린</button><button data-i="chrom">크로매틱</button>
   </div>
+
+  <div class="gtype" id="gtype"><div class="mini" role="group" aria-label="기타 종류"><button data-t="acoustic">어쿠스틱</button><button data-t="electric">일렉</button></div></div>
 
   <section class="metro" id="metro" hidden aria-label="메트로놈">
     <div class="mini" id="mMode" role="group" aria-label="메트로놈 모드"><button data-p="0">기본</button><button data-p="1">고급</button></div>
@@ -401,7 +405,7 @@ const CUS_LO = 33, CUS_HI = 88;   // A1(55Hz) ~ E6 : 휴대폰 마이크로 안�
 const CUSTOM = T('custom', '커스텀', '', null);
 try{ const a = JSON.parse(localStorage.getItem('jt.custom') || 'null'); if(Array.isArray(a) && a.length >= 1 && a.length <= 12 && a.every(v => Number.isInteger(v) && v >= CUS_LO && v <= CUS_HI)) CUSTOM.m = a; }catch(e){}
 const INST = {
-  acoustic: {name:'일반 기타', head:'a3', tunings:[
+  acoustic: {name:'어쿠스틱 기타', head:'a3', tunings:[
     T('std','표준 튜닝','E A D G B E',[40,45,50,55,59,64]),
     T('half','반음 내림','E♭ A♭ D♭ G♭ B♭ E♭',[39,44,49,54,58,63],1),
     T('dropd','드롭 D','D A D G B E',[38,45,50,55,59,64]),
@@ -927,7 +931,10 @@ function syncMode(){
   document.querySelectorAll('#gsel button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.g === '1') === S.lowG));
   $('autoBtn').setAttribute('aria-pressed', S.manual === null);
   $('tuneName').textContent = S.tuning.name;
-  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i === S.inst));
+  const isGuitar = S.inst === 'acoustic' || S.inst === 'electric';
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i === S.inst || (b.dataset.i === 'guitar' && isGuitar)));
+  $('gtype').hidden = !isGuitar;
+  document.querySelectorAll('#gtype button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === S.inst));
   const m = M();
   if(m){ if(S.idx >= m.length) S.idx = 0; S.midi = m[S.idx]; }
   syncPegs(); showTarget();
@@ -1246,7 +1253,12 @@ $('closeBtn').onclick = () => { $('sheet').hidden = true; };
 $('sheet').addEventListener('click', e => { if(e.target.id === 'sheet') $('sheet').hidden = true; });
 document.addEventListener('keydown', e => { if(e.key === 'Escape') $('sheet').hidden = true; });
 $('autoBtn').onclick = () => { S.manual = null; syncMode(); };
-$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if(b && b.dataset.i !== S.inst) setInst(b.dataset.i); });
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const id = b.dataset.i === 'guitar' ? (S.inst === 'electric' ? 'electric' : (S.gLast || 'acoustic')) : b.dataset.i;
+  if(id !== S.inst) setInst(id);
+});
+$('gtype').addEventListener('click', e => { const b = e.target.closest('button'); if(b && b.dataset.t !== S.inst){ S.gLast = b.dataset.t; setInst(b.dataset.t); } });
 $('gsel').addEventListener('click', e => { const b = e.target.closest('button'); if(b) setLowG(b.dataset.g === '1'); });
 $('goBtn').onclick = start;
 
