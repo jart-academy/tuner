@@ -78,9 +78,13 @@ body[data-s=low] .status,body[data-s=high] .status{color:var(--hot)}
 body[data-s=ok] .key.t .chip{background:var(--ok);border-color:var(--ok)}
 body[data-s=idle] .key.t .chip{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .key.done .chip::after{content:"";position:absolute;right:-2px;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
-.chromnote{text-align:center;color:var(--mute);padding:40px 12px;font-size:15px}
-.gtype{display:flex;justify-content:center;margin-top:10px}.gtype .mini button{height:30px;padding:0 18px;font-size:13.5px}
-body.metro .gtype{display:none!important}
+.chromnote{text-align:center;color:var(--mute);padding:28px 12px 6px;font-size:15px}
+@keyframes swl{from{opacity:.2;transform:translateX(28px)}to{opacity:1;transform:none}}@keyframes swr{from{opacity:.2;transform:translateX(-28px)}to{opacity:1;transform:none}}
+body[data-sw=l] .read,body[data-sw=l] .stage,body[data-sw=l] .chromnote{animation:swl .24s ease-out}body[data-sw=r] .read,body[data-sw=r] .stage,body[data-sw=r] .chromnote{animation:swr .24s ease-out}
+.abrand{flex:none;margin:auto 0 0;padding:28px 0 calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.abrand[hidden]{display:none}.abrand span{font-size:17px;letter-spacing:.04em;opacity:.6;line-height:1.45}.abrand b{font-size:22px;font-weight:700;letter-spacing:.04em;margin-top:6px}.abrand::before{content:"";width:28px;height:1px;background:currentColor;opacity:.25;margin-bottom:10px}body.metro .abrand{display:none!important}
+body.chrom:not(.metro) .app{min-height:100vh;min-height:100dvh;box-sizing:border-box;padding-bottom:28px}
+.subrow{display:flex;justify-content:center;align-items:center;margin-top:10px;height:36px}.subrow .mini[hidden]{display:none}.subrow .mini button{height:30px;padding:0 18px;font-size:13.5px}
+body.metro .subrow{display:none!important}
 .gsel{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:2px;color:var(--mute);font-size:14px}
 .mini{display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;border-radius:10px;background:var(--soft)}
 .mini button{height:34px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap}
@@ -235,7 +239,10 @@ a.go{text-decoration:none}
     <button data-i="guitar">기타</button><button data-i="uke">우쿨렐레</button><button data-i="violin">바이올린</button><button data-i="chrom">크로매틱</button>
   </div>
 
-  <div class="gtype" id="gtype"><div class="mini" role="group" aria-label="기타 종류"><button data-t="acoustic">어쿠스틱</button><button data-t="electric">일렉</button></div></div>
+  <div class="subrow" id="subRow">
+    <div class="mini" id="gtype" role="group" aria-label="기타 종류"><button data-t="acoustic">어쿠스틱</button><button data-t="electric">일렉</button></div>
+    <div class="mini" id="gsel" role="group" aria-label="우쿨렐레 4번줄" hidden><button data-g="0">High-G</button><button data-g="1">Low-G</button></div>
+  </div>
 
   <section class="metro" id="metro" hidden aria-label="메트로놈">
     <div class="mini" id="mMode" role="group" aria-label="메트로놈 모드"><button data-p="0">기본</button><button data-p="1">고급</button></div>
@@ -273,8 +280,6 @@ a.go{text-decoration:none}
   <div class="meta" id="meta">&nbsp;</div>
 
   <div class="stage" id="stage"><canvas id="base"></canvas><canvas id="strs"></canvas></div>
-  <div class="gsel" id="gsel" hidden><span>4번줄</span>
-    <div class="mini" role="group" aria-label="우쿨렐레 4번줄"><button data-g="0">하이 G</button><button data-g="1">로우 G</button></div></div>
   <div class="chromnote" id="chromNote" hidden>악기와 상관없이, 들리는 소리에서 가장 가까운 음을 보여 줘요</div>
 
   <div class="bar">
@@ -283,19 +288,20 @@ a.go{text-decoration:none}
     <button class="btn sq" id="refBtn" aria-label="기준음 듣기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
   </div>
   <div class="foot">소리는 녹음되거나 저장되지 않아요</div>
+  <div class="abrand" id="chromBrand" hidden><span>기타와 바이올린을 배우는 즐거움</span><span>음악이 가까워지는 곳</span><b>제이아트 음악학원</b></div>
 </div>
 
 <div class="cover" id="cover">
   <div class="card">
     <img src="icon-192.png" alt="">
     <h1>J-Art 튜너</h1>
-    <div class="inst">일반 기타 · 일렉 기타 · 우쿨렐레 · 바이올린</div>
+    <div class="inst">기타 · 우쿨렐레 · 바이올린 · 크로매틱</div>
     <p>마이크로 악기 소리를 듣고 줄이 맞는지 알려 줘요. 시작을 누르고 마이크를 허용해 주세요.</p>
     <button class="go" id="goBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>튜너 시작</button>
     <div class="err" id="err" hidden></div>
     <div class="guide" id="cGuide" hidden><h3>홈 화면에 추가하면 앱처럼 쓸 수 있어요</h3><ol class="steps" id="cSteps"></ol>
       <button class="ghost" id="cInstall" hidden>지금 홈 화면에 설치</button></div>
-    <div class="dBrand" id="cBrand" hidden><span>기타와 바이올린을 배우는 즐거움</span><span>음악이 가까워지는 곳</span><b>제이아트 음악학원</b></div>
+    <div class="dBrand" id="cBrand"><span>기타와 바이올린을 배우는 즐거움</span><span>음악이 가까워지는 곳</span><b>제이아트 음악학원</b></div>
   </div>
 </div>
 
@@ -926,7 +932,7 @@ function syncPegs(){
 }
 function syncMode(){
   const chrom = !S.tuning.m;
-  $('stage').hidden = chrom; $('chromNote').hidden = !chrom; $('autoBtn').hidden = chrom; $('tuneChip').hidden = chrom;
+  $('stage').hidden = chrom; $('chromNote').hidden = !chrom; $('chromBrand').hidden = !chrom; document.body.classList.toggle('chrom', chrom); $('autoBtn').hidden = chrom; $('tuneChip').hidden = chrom;
   const gHide = !isUkeStd(); if($('gsel').hidden !== gHide){ $('gsel').hidden = gHide; if(GEO){ sizeStage(); renderBase(); placeKeys(); } }
   document.querySelectorAll('#gsel button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.g === '1') === S.lowG));
   $('autoBtn').setAttribute('aria-pressed', S.manual === null);
@@ -1258,6 +1264,24 @@ $('tabs').addEventListener('click', e => {
   const id = b.dataset.i === 'guitar' ? (S.inst === 'electric' ? 'electric' : (S.gLast || 'acoustic')) : b.dataset.i;
   if(id !== S.inst) setInst(id);
 });
+{
+  const ORDER = ['acoustic', 'electric', 'uke', 'violin', 'chrom'];
+  let sx = 0, sy = 0, st = 0, ok = false;
+  $('app').addEventListener('touchstart', e => {
+    const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now();
+    ok = e.touches.length === 1 && !document.body.classList.contains('metro') && !e.target.closest('#gsel,input,select,.sheet');
+  }, {passive: true});
+  $('app').addEventListener('touchend', e => {
+    if(!ok) return; ok = false;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if(Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - st > 700) return;
+    const i = ORDER.indexOf(S.inst), j = i + (dx < 0 ? 1 : -1);
+    if(j < 0 || j >= ORDER.length) return;
+    if(ORDER[j] === 'acoustic' || ORDER[j] === 'electric') S.gLast = ORDER[j];
+    document.body.dataset.sw = dx < 0 ? 'l' : 'r'; setInst(ORDER[j]);
+    setTimeout(() => { delete document.body.dataset.sw; }, 260);
+  }, {passive: true});
+}
 $('gtype').addEventListener('click', e => { const b = e.target.closest('button'); if(b && b.dataset.t !== S.inst){ S.gLast = b.dataset.t; setInst(b.dataset.t); } });
 $('gsel').addEventListener('click', e => { const b = e.target.closest('button'); if(b) setLowG(b.dataset.g === '1'); });
 $('goBtn').onclick = start;
